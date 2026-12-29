@@ -5,7 +5,207 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/* Dark mode berbasis class `.dark` di <html>, preferensi disimpan di localStorage */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens — Lensagram Hub Design System
+ * (referensi/lensagram_hub_design_system.md)
+ * Font global: Montserrat. Spacing nyaman — kartu dibuat MINIMAL,
+ * detail informasi hidup di modal (Trello-style).
+ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  /* ===== Warna inti ===== */
+  --color-calm-indigo: #4f46e5;
+  --color-on-calm-indigo: #ffffff;
+
+  /* ===== Light Mode ===== */
+  --color-light-canvas: #f8fafc;
+  --color-light-on-canvas: #0f172a;
+  --color-light-surface: #ffffff;
+  --color-light-on-surface: #0f172a;
+  --color-light-surface-subtle: #f1f5f9;
+  --color-light-on-surface-subtle: #475569;
+  --color-light-text-muted: #475569;
+  --color-light-border: #e2e8f0;
+  --color-light-primary: #4f46e5;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-soft: #eef2ff;
+  --color-light-on-primary-soft: #3730a3;
+  --color-light-status-neutral: #f1f5f9;
+  --color-light-on-status-neutral: #475569;
+  --color-light-status-progress: #e7f2ff;
+  --color-light-on-status-progress: #004b73;
+  --color-light-status-review: #ffede3;
+  --color-light-on-status-review: #6e3900;
+  --color-light-status-revision: #ffedec;
+  --color-light-on-status-revision: #920028;
+  --color-light-status-complete: #dcfce7;
+  --color-light-on-status-complete: #005137;
+  --color-light-board-surface: #faf9f6;
+  --color-light-on-board-surface: #0f172a;
+  --color-light-board-surface-alt: #f3f2ee;
+  --color-light-board-border: #e4e2dc;
+
+  /* ===== Dark Mode (netral grafit — tanpa nuansa indigo/biru) ===== */
+  --color-dark-canvas: #09090b;
+  --color-dark-on-canvas: #f4f4f5;
+  --color-dark-surface: #141417;
+  --color-dark-on-surface: #f4f4f5;
+  --color-dark-surface-subtle: #1c1c21;
+  --color-dark-on-surface-subtle: #a1a1aa;
+  --color-dark-text-muted: #a1a1aa;
+  --color-dark-border: #2a2a2f;
+  --color-dark-primary: #6366f1;
+  --color-dark-on-primary: #ffffff;
+  --color-dark-primary-soft: #26253c;
+  --color-dark-on-primary-soft: #c7d2fe;
+  --color-dark-status-neutral: #26262b;
+  --color-dark-on-status-neutral: #d4d4d8;
+  --color-dark-status-progress: #16283c;
+  --color-dark-on-status-progress: #9cc8ff;
+  --color-dark-status-review: #33231a;
+  --color-dark-on-status-review: #f7bd82;
+  --color-dark-status-revision: #331a1d;
+  --color-dark-on-status-revision: #f9aeb2;
+  --color-dark-status-complete: #13291d;
+  --color-dark-on-status-complete: #74d8a9;
+  --color-dark-board-surface: #131316;
+  --color-dark-on-board-surface: #f4f4f5;
+  --color-dark-board-surface-alt: #1d1d22;
+  --color-dark-board-border: #2b2b31;
+  --color-dark-board-column: #131316;
+  --color-dark-board-column-border: #2a2a2f;
+  --color-dark-board-card: #1d1d22;
+  --color-dark-on-board-card: #f4f4f5;
+  --color-dark-board-muted: #a1a1aa;
+  --color-dark-board-dock: #1a1a1e;
+
+  /* ===== Tipografi (Montserrat) ===== */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-title: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-headline: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-label: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-metric: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+
+  --text-display-lg: 34px;
+  --text-display-lg--line-height: 42px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-metric-xl: 34px;
+  --text-metric-xl--line-height: 40px;
+  --text-metric-xl--letter-spacing: -0.5px;
+  --text-metric-xl--font-weight: 700;
+
+  --text-headline-lg: 25px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 19px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 16px;
+  --text-title-lg--line-height: 22px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 15px;
+  --text-title-md--line-height: 21px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 23px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+
+  /* ===== Layout & Spacing ===== */
+  /* PERHATIAN: nama key xs/sm/md/lg/xl/2xl/3xl di namespace --spacing
+   * MENABRAK nama ukuran container Tailwind (max-w-md, max-w-lg, dst).
+   * JANGAN pakai `max-w-md/lg/xl` — gunakan nilai eksplisit `max-w-[...]`. */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-section: 32px;
+  --spacing-page-x: 24px;
+  --spacing-header-h: 56px;
+
+  /* ===== Radius ===== */
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* ===== Elevasi ===== */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --shadow-dock: 0 8px 30px rgba(15, 23, 42, 0.1);
+
+  /* ===== Motion ===== */
+  --duration-state-change: 150ms;
+  --duration-surface-enter: 220ms;
+  --duration-surface-exit: 150ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* ===== Base ===== */
+@layer base {
+  [x-cloak] {
+    display: none !important;
+  }
+
+  html {
+    transition: background-color var(--duration-state-change) var(--ease-state-change);
+  }
+
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--duration-state-change) var(--ease-state-change),
+      color var(--duration-state-change) var(--ease-state-change);
+  }
+
+  /* Material Symbols Outlined — ikon konsisten dengan referensi */
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    user-select: none;
+  }
 }

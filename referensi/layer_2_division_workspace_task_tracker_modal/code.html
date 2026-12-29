@@ -1,0 +1,912 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lensagram Hub — Layer 2: Division Workspace &amp; Task Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'calm-indigo': '#4F46E5',
+        'on-calm-indigo': '#FFFFFF',
+        'light-canvas': '#F8FAFC',
+        'light-on-canvas': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-subtle': '#475569',
+        'light-text-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-soft': '#EEF2FF',
+        'light-on-primary-soft': '#3730A3',
+        'light-status-neutral': '#F1F5F9',
+        'light-on-status-neutral': '#475569',
+        'light-status-progress': '#E7F2FF',
+        'light-on-status-progress': '#004B73',
+        'light-status-review': '#FFEDE3',
+        'light-on-status-review': '#6E3900',
+        'light-status-revision': '#FFEDEC',
+        'light-on-status-revision': '#920028',
+        'light-status-complete': '#DCFCE7',
+        'light-on-status-complete': '#005137',
+        'light-board-surface': '#FAF9F6',
+        'light-on-board-surface': '#0F172A',
+        'light-board-surface-alt': '#F3F2EE',
+        'light-board-border': '#E4E2DC',
+        'dark-canvas': '#0B0F19',
+        'dark-on-canvas': '#F1F5F9',
+        'dark-surface': '#131A2A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-subtle': '#1A2235',
+        'dark-on-surface-subtle': '#94A3B8',
+        'dark-text-muted': '#94A3B8',
+        'dark-border': '#1E293B',
+        'dark-primary': '#4F46E5',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-soft': '#1E1B4B',
+        'dark-on-primary-soft': '#C7D2FE',
+        'dark-status-neutral': '#1E293B',
+        'dark-on-status-neutral': '#CBD5E1',
+        'dark-status-progress': '#0C2D48',
+        'dark-on-status-progress': '#93CCFF',
+        'dark-status-review': '#3B1D06',
+        'dark-on-status-review': '#FFB77D',
+        'dark-status-revision': '#3B0A16',
+        'dark-on-status-revision': '#FFB3B6',
+        'dark-status-complete': '#052E1E',
+        'dark-on-status-complete': '#68DBA9',
+        'dark-board-surface': '#151D2E',
+        'dark-on-board-surface': '#F1F5F9',
+        'dark-board-surface-alt': '#1B2438',
+        'dark-board-border': '#253147',
+        'dark-board-column': '#17171A',
+        'dark-board-column-border': '#27272A',
+        'dark-board-card': '#222227',
+        'dark-on-board-card': '#F4F4F5',
+        'dark-board-muted': '#A1A1AA',
+        'dark-board-dock': '#1E1F24',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '36px',
+        'page-x': '32px',
+        'header-h': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'metric-xl': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('lensagram-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-canvas dark:bg-dark-canvas text-light-on-canvas dark:text-dark-on-canvas font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="relative min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Artistic Abstract Wave Wallpaper (Light Mode) -->
+    <img src="images/image_1.png" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover pointer-events-none dark:hidden">
+
+    <!-- Top Utility Bar -->
+    <header class="relative z-20 h-header-h bg-light-surface/95 dark:bg-dark-surface border-b border-light-board-border dark:border-dark-border transition-colors duration-state-change ease-state-change">
+      <div class="max-w-[1408px] mx-auto h-full px-page-x flex items-center justify-between gap-lg">
+
+        <!-- Left: App Switcher + Lensagram Hub Mark -->
+        <div class="flex items-center gap-md">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open app switcher" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-text-muted dark:text-dark-text-muted hover:bg-light-board-surface-alt dark:hover:bg-dark-surface-subtle hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+          </button>
+
+          <a href="#top" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo rounded">
+            <div class="w-8 h-8 rounded-md bg-calm-indigo flex items-center justify-center text-on-calm-indigo shadow-sm">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="4" stroke="currentColor" stroke-width="2"></rect>
+                <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="2"></circle>
+                <circle cx="17.2" cy="8.2" r="1" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">Lensagram Hub</span>
+          </a>
+        </div>
+
+        <!-- Center: Search Bar -->
+        <div class="flex-1 max-w-lg hidden md:block">
+          <label for="division-search" class="sr-only">Search tasks, clients, or deliverables</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-light-text-muted dark:text-dark-text-muted absolute left-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="division-search" type="search" placeholder="Search production tasks, clients, or PICs..." class="w-full pl-3xl pr-3xl py-sm rounded-md bg-light-board-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface placeholder:text-light-text-muted dark:placeholder:text-dark-text-muted font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-calm-indigo focus:border-calm-indigo transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted absolute right-md px-xs py-0.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border pointer-events-none">⌘K</span>
+          </div>
+        </div>
+
+        <!-- Right: + Create, Notification Bell, User Avatar -->
+        <div class="flex items-center gap-md">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (2 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-board-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-board-surface-alt dark:hover:bg-dark-surface-subtle transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-hidden="true" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-calm-indigo ring-2 ring-light-surface dark:ring-dark-surface"></span>
+          </button>
+
+          <button type="button" aria-label="Production Head profile" class="w-9 h-9 rounded-full bg-calm-indigo text-on-calm-indigo inline-flex items-center justify-center shadow-sm hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">RP</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Workspace Sub-Header -->
+    <div class="relative z-10 bg-light-board-surface/90 dark:bg-dark-surface/90 border-b border-light-board-border dark:border-dark-border">
+      <div class="max-w-[1408px] mx-auto px-page-x py-md flex flex-wrap items-center justify-between gap-lg">
+
+        <!-- Left: Workspace Name + Layer 2 Pill -->
+        <div class="flex flex-wrap items-center gap-md">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-board-surface dark:text-dark-on-board-surface">Lensagram Workspace</h1>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft border border-light-board-border dark:border-dark-border shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">movie_edit</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Layer 2 · Production Division (Isolated Scope)</span>
+          </span>
+        </div>
+
+        <!-- Right: Division Team Initials, Filter/View Controls, Theme Switch -->
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="flex items-center -space-x-2" aria-label="Production division team">
+            <span title="Livia V. — Video Editor" class="w-8 h-8 rounded-full bg-light-status-review dark:bg-dark-status-review text-light-on-status-review dark:text-dark-on-status-review ring-2 ring-light-surface dark:ring-dark-surface inline-flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">LV</span>
+            </span>
+            <span title="Raka P. — Production Lead" class="w-8 h-8 rounded-full bg-light-status-progress dark:bg-dark-status-progress text-light-on-status-progress dark:text-dark-on-status-progress ring-2 ring-light-surface dark:ring-dark-surface inline-flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">RP</span>
+            </span>
+            <span title="Dimas M. — Graphic Designer" class="w-8 h-8 rounded-full bg-light-status-complete dark:bg-dark-status-complete text-light-on-status-complete dark:text-dark-on-status-complete ring-2 ring-light-surface dark:ring-dark-surface inline-flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">DM</span>
+            </span>
+            <span title="Siska K. — Graphic Designer" class="w-8 h-8 rounded-full bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft ring-2 ring-light-surface dark:ring-dark-surface inline-flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">SK</span>
+            </span>
+            <span class="w-8 h-8 rounded-full bg-light-board-surface-alt dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface ring-2 ring-light-surface dark:ring-dark-surface inline-flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">+2</span>
+            </span>
+          </div>
+
+          <div class="h-5 w-px bg-light-board-border dark:bg-dark-border hidden sm:block"></div>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-board-surface-alt dark:hover:bg-dark-surface-subtle transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo">
+            <span class="material-symbols-outlined text-[16px] text-light-text-muted dark:text-dark-text-muted" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Filters</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-board-surface-alt dark:hover:bg-dark-surface-subtle transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo">
+            <span class="material-symbols-outlined text-[16px] text-light-text-muted dark:text-dark-text-muted" aria-hidden="true">view_agenda</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">View</span>
+          </button>
+
+          <button id="theme-toggle" type="button" aria-label="Toggle Light and Dark Mode" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-board-surface-alt dark:hover:bg-dark-surface-subtle transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo">
+            <span class="material-symbols-outlined text-[16px] dark:hidden" aria-hidden="true">dark_mode</span>
+            <span class="material-symbols-outlined text-[16px] hidden dark:inline-block" aria-hidden="true">light_mode</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm dark:hidden">Light</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm hidden dark:inline">Dark</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Main Workspace Content -->
+    <main class="relative z-10 flex-1 max-w-[1408px] w-full mx-auto px-page-x pt-2xl pb-3xl space-y-2xl">
+
+      <!-- Section 2: Client Scopes (Clearly Separated External vs Internal — Grid Layout, No Horizontal Scroll) -->
+      <section aria-labelledby="client-scopes-heading" class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+        <h2 id="client-scopes-heading" class="sr-only">Production Client Scopes</h2>
+
+        <!-- Subsection A: External Clients -->
+        <div class="bg-light-board-surface/95 dark:bg-dark-surface/95 border border-light-board-border dark:border-dark-border rounded-lg p-xl space-y-lg shadow-sm">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-calm-indigo shrink-0" aria-hidden="true"></span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">External Clients</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-progress dark:bg-dark-status-progress text-light-on-status-progress dark:text-dark-on-status-progress tabular-nums shrink-0 whitespace-nowrap">2 Active</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Video &amp; Graphic Scope</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <!-- Jan & Clift -->
+            <article class="bg-light-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border rounded-md p-lg space-y-md shadow-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Jan &amp; Clift</h4>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">EP &amp; Reels · 18/24 tasks</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-progress dark:bg-dark-status-progress text-light-on-status-progress dark:text-dark-on-status-progress shrink-0 whitespace-nowrap">External</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-board-surface-alt dark:bg-dark-border overflow-hidden">
+                <div class="h-full w-3/4 rounded-full bg-calm-indigo"></div>
+              </div>
+              <div class="flex items-center justify-between pt-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">75% complete</span>
+                <a href="#planner-jan-clift" class="inline-flex items-center gap-xs text-light-primary dark:text-dark-on-primary-soft hover:underline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Task Planner</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Kentara Coffee -->
+            <article class="bg-light-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border rounded-md p-lg space-y-md shadow-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Kentara Coffee</h4>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">Reels &amp; Photo · 9/14 tasks</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-progress dark:bg-dark-status-progress text-light-on-status-progress dark:text-dark-on-status-progress shrink-0 whitespace-nowrap">External</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-board-surface-alt dark:bg-dark-border overflow-hidden">
+                <div class="h-full w-2/3 rounded-full bg-calm-indigo"></div>
+              </div>
+              <div class="flex items-center justify-between pt-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">64% complete</span>
+                <a href="#planner-kentara" class="inline-flex items-center gap-xs text-light-primary dark:text-dark-on-primary-soft hover:underline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Task Planner</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Subsection B: Internal Group Clients -->
+        <div class="bg-light-board-surface/95 dark:bg-dark-surface/95 border border-light-board-border dark:border-dark-border rounded-lg p-xl space-y-lg shadow-sm">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-on-status-complete dark:bg-dark-on-status-complete shrink-0" aria-hidden="true"></span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Internal Group Clients</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-neutral dark:bg-dark-status-neutral text-light-on-status-neutral dark:text-dark-on-status-neutral tabular-nums shrink-0 whitespace-nowrap">2 Brands</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Holding Group Brands</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <!-- Arthama Property -->
+            <article class="bg-light-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border rounded-md p-lg space-y-md shadow-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Arthama Property</h4>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">Internal Group · 10/12 tasks</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-neutral dark:bg-dark-status-neutral text-light-on-status-neutral dark:text-dark-on-status-neutral shrink-0 whitespace-nowrap">Internal</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-board-surface-alt dark:bg-dark-border overflow-hidden">
+                <div class="h-full w-5/6 rounded-full bg-light-on-status-complete dark:bg-dark-on-status-complete"></div>
+              </div>
+              <div class="flex items-center justify-between pt-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">83% complete</span>
+                <a href="#planner-arthama" class="inline-flex items-center gap-xs text-light-primary dark:text-dark-on-primary-soft hover:underline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Task Planner</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Werkudoro -->
+            <article class="bg-light-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border rounded-md p-lg space-y-md shadow-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Werkudoro</h4>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">Internal Group · 5/10 tasks</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-neutral dark:bg-dark-status-neutral text-light-on-status-neutral dark:text-dark-on-status-neutral shrink-0 whitespace-nowrap">Internal</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-board-surface-alt dark:bg-dark-border overflow-hidden">
+                <div class="h-full w-1/2 rounded-full bg-light-on-status-complete dark:bg-dark-on-status-complete"></div>
+              </div>
+              <div class="flex items-center justify-between pt-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">50% complete</span>
+                <a href="#planner-werkudoro" class="inline-flex items-center gap-xs text-light-primary dark:text-dark-on-primary-soft hover:underline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Task Planner</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Section 3: Division Task Tracker Table -->
+      <section aria-labelledby="tracker-heading" class="bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border rounded-lg shadow-sm overflow-hidden">
+
+        <!-- Table Header & Filter Chips -->
+        <div class="p-2xl border-b border-light-board-border dark:border-dark-border space-y-lg">
+          <div class="flex flex-wrap items-center justify-between gap-lg">
+            <div>
+              <h2 id="tracker-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Division Task Tracker</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted">Click any task row to inspect brief, deliverables, and revision comments in one place.</p>
+            </div>
+            <button type="button" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo shrink-0 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_task</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">+ Add Manual Task</span>
+            </button>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="flex flex-wrap items-center gap-sm" role="tablist" aria-label="Task filters">
+            <button type="button" data-filter="all" class="filter-chip inline-flex items-center px-md py-xs rounded-full bg-calm-indigo text-on-calm-indigo shrink-0 whitespace-nowrap">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">All</span>
+            </button>
+            <button type="button" data-filter="unassigned" class="filter-chip inline-flex items-center px-md py-xs rounded-full bg-light-board-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-board-surface-alt dark:hover:bg-dark-border shrink-0 whitespace-nowrap">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Unassigned</span>
+            </button>
+            <button type="button" data-filter="video-editor" class="filter-chip inline-flex items-center px-md py-xs rounded-full bg-light-board-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-board-surface-alt dark:hover:bg-dark-border shrink-0 whitespace-nowrap">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Video Editor</span>
+            </button>
+            <button type="button" data-filter="graphic-designer" class="filter-chip inline-flex items-center px-md py-xs rounded-full bg-light-board-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-board-surface-alt dark:hover:bg-dark-border shrink-0 whitespace-nowrap">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Graphic Designer</span>
+            </button>
+            <span class="h-4 w-px bg-light-board-border dark:bg-dark-border mx-xs" aria-hidden="true"></span>
+            <button type="button" data-filter="not-started" class="filter-chip inline-flex items-center px-md py-xs rounded-full bg-light-status-neutral dark:bg-dark-status-neutral text-light-on-status-neutral dark:text-dark-on-status-neutral shrink-0 whitespace-nowrap">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Not Started</span>
+            </button>
+            <button type="button" data-filter="done" class="filter-chip inline-flex items-center px-md py-xs rounded-full bg-light-status-review dark:bg-dark-status-review text-light-on-status-review dark:text-dark-on-status-review shrink-0 whitespace-nowrap">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Done</span>
+            </button>
+            <button type="button" data-filter="revision" class="filter-chip inline-flex items-center px-md py-xs rounded-full bg-light-status-revision dark:bg-dark-status-revision text-light-on-status-revision dark:text-dark-on-status-revision shrink-0 whitespace-nowrap">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Revision</span>
+            </button>
+            <button type="button" data-filter="finished" class="filter-chip inline-flex items-center px-md py-xs rounded-full bg-light-status-complete dark:bg-dark-status-complete text-light-on-status-complete dark:text-dark-on-status-complete shrink-0 whitespace-nowrap">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Finished</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Spacious Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-board-surface dark:bg-dark-surface-subtle border-b border-light-board-border dark:border-dark-border">
+                <th scope="col" class="py-md px-xl">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Task Name &amp; Source</span>
+                </th>
+                <th scope="col" class="py-md px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Scope</span>
+                </th>
+                <th scope="col" class="py-md px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Client / Project</span>
+                </th>
+                <th scope="col" class="py-md px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Priority</span>
+                </th>
+                <th scope="col" class="py-md px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Owner / PIC</span>
+                </th>
+                <th scope="col" class="py-md px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Status</span>
+                </th>
+                <th scope="col" class="py-md px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Dates</span>
+                </th>
+                <th scope="col" class="py-md px-xl text-right">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Result</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-board-border dark:divide-dark-border">
+
+              <!-- Row 1: Active Selected Task (Revision) -->
+              <tr data-task-row data-role="video-editor" data-status="revision" class="bg-light-primary-soft/50 dark:bg-dark-primary-soft/40 hover:bg-light-primary-soft dark:hover:bg-dark-primary-soft/60 cursor-pointer transition-colors duration-state-change">
+                <td class="py-lg px-xl">
+                  <div class="flex flex-col gap-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Reels #3 - Detail Case Goods</span>
+                    <div class="inline-flex items-center gap-xs">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-sm bg-light-board-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border text-light-text-muted dark:text-dark-text-muted shrink-0 whitespace-nowrap">From EP</span>
+                      <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-on-primary-soft" aria-hidden="true">open_in_new</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-progress dark:bg-dark-status-progress text-light-on-status-progress dark:text-dark-on-status-progress shrink-0 whitespace-nowrap">External</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Jan &amp; Clift</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-sm bg-light-status-revision dark:bg-dark-status-revision text-light-on-status-revision dark:text-dark-on-status-revision shrink-0 whitespace-nowrap">TOP</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <div class="inline-flex items-center gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-light-status-review dark:bg-dark-status-review text-light-on-status-review dark:text-dark-on-status-review inline-flex items-center justify-center shrink-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">LV</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Livia V.</span>
+                  </div>
+                </td>
+                <td class="py-lg px-lg">
+                  <span id="row1-status-pill" data-design-text-token="label-sm" class="font-label text-label-sm px-md py-xs rounded-full bg-light-status-revision dark:bg-dark-status-revision text-light-on-status-revision dark:text-dark-on-status-revision shrink-0 whitespace-nowrap">Revision</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted tabular-nums whitespace-nowrap">Dec 08 – Dec 11</span>
+                </td>
+                <td class="py-lg px-xl text-right">
+                  <button type="button" class="open-modal-btn inline-flex items-center gap-xs text-light-primary dark:text-dark-on-primary-soft hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">link</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Reels_03_v2.mp4</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 2: Manual Task (Unassigned, Not Started) -->
+              <tr data-task-row data-role="unassigned" data-status="not-started" class="hover:bg-light-board-surface dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+                <td class="py-lg px-xl">
+                  <div class="flex flex-col gap-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Shooting Konten Reels Kentara</span>
+                    <div class="inline-flex items-center gap-xs">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-sm bg-light-board-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border text-light-text-muted dark:text-dark-text-muted shrink-0 whitespace-nowrap">Manual</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-progress dark:bg-dark-status-progress text-light-on-status-progress dark:text-dark-on-status-progress shrink-0 whitespace-nowrap">External</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Kentara Coffee</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-sm bg-light-status-revision dark:bg-dark-status-revision text-light-on-status-revision dark:text-dark-on-status-revision shrink-0 whitespace-nowrap">TOP</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted italic">Unassigned</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-md py-xs rounded-full bg-light-status-neutral dark:bg-dark-status-neutral text-light-on-status-neutral dark:text-dark-on-status-neutral shrink-0 whitespace-nowrap">Not Started</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted tabular-nums whitespace-nowrap">Dec 12 – Dec 13</span>
+                </td>
+                <td class="py-lg px-xl text-right">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted">—</span>
+                </td>
+              </tr>
+
+              <!-- Row 3: From Web Plan (Internal, Done - awaiting Marketing check) -->
+              <tr data-task-row data-role="graphic-designer" data-status="done" class="hover:bg-light-board-surface dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+                <td class="py-lg px-xl">
+                  <div class="flex flex-col gap-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Banner Hero Festive Campaign</span>
+                    <div class="inline-flex items-center gap-xs">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-sm bg-light-board-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border text-light-text-muted dark:text-dark-text-muted shrink-0 whitespace-nowrap">From Web Plan</span>
+                      <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-on-primary-soft" aria-hidden="true">open_in_new</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-neutral dark:bg-dark-status-neutral text-light-on-status-neutral dark:text-dark-on-status-neutral shrink-0 whitespace-nowrap">Internal</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Arthama Property</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-sm bg-light-status-review dark:bg-dark-status-review text-light-on-status-review dark:text-dark-on-status-review shrink-0 whitespace-nowrap">MEDIUM</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <div class="inline-flex items-center gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-light-status-complete dark:bg-dark-status-complete text-light-on-status-complete dark:text-dark-on-status-complete inline-flex items-center justify-center shrink-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">DM</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Dimas M.</span>
+                  </div>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-md py-xs rounded-full bg-light-status-review dark:bg-dark-status-review text-light-on-status-review dark:text-dark-on-status-review shrink-0 whitespace-nowrap">Done</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted tabular-nums whitespace-nowrap">Dec 09 – Dec 11</span>
+                </td>
+                <td class="py-lg px-xl text-right">
+                  <a href="#result-hero" class="inline-flex items-center gap-xs text-light-primary dark:text-dark-on-primary-soft hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">link</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Hero_v1.png</span>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- Row 4: From EP (Internal, Finished) -->
+              <tr data-task-row data-role="graphic-designer" data-status="finished" class="hover:bg-light-board-surface dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+                <td class="py-lg px-xl">
+                  <div class="flex flex-col gap-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Packaging Carousel Tea Series</span>
+                    <div class="inline-flex items-center gap-xs">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-sm bg-light-board-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border text-light-text-muted dark:text-dark-text-muted shrink-0 whitespace-nowrap">From EP</span>
+                      <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-on-primary-soft" aria-hidden="true">open_in_new</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-neutral dark:bg-dark-status-neutral text-light-on-status-neutral dark:text-dark-on-status-neutral shrink-0 whitespace-nowrap">Internal</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Werkudoro</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-sm bg-light-status-neutral dark:bg-dark-status-neutral text-light-on-status-neutral dark:text-dark-on-status-neutral shrink-0 whitespace-nowrap">LOW</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <div class="inline-flex items-center gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft inline-flex items-center justify-center shrink-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">SK</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Siska K.</span>
+                  </div>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-md py-xs rounded-full bg-light-status-complete dark:bg-dark-status-complete text-light-on-status-complete dark:text-dark-on-status-complete shrink-0 whitespace-nowrap">Finished</span>
+                </td>
+                <td class="py-lg px-lg">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted tabular-nums whitespace-nowrap">Dec 04 – Dec 09</span>
+                </td>
+                <td class="py-lg px-xl text-right">
+                  <a href="#result-carousel" class="inline-flex items-center gap-xs text-light-primary dark:text-dark-on-primary-soft hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">link</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Carousel_Final.fig</span>
+                  </a>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Dock -->
+    <nav aria-label="Workspace navigation" class="relative z-20 pb-2xl flex justify-center px-page-x">
+      <div class="inline-flex items-center gap-xs p-xs rounded-full bg-light-surface dark:bg-dark-board-dock border border-light-board-border dark:border-dark-board-column-border shadow-lg">
+        <a href="#division-workspace" class="inline-flex items-center gap-xs px-lg py-sm rounded-full text-light-text-muted dark:text-dark-board-muted hover:text-light-on-surface dark:hover:text-dark-on-board-card transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Division Workspace</span>
+        </a>
+        <a href="#task-tracker" aria-current="page" class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-calm-indigo text-on-calm-indigo shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checklist</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Task Tracker</span>
+        </a>
+        <a href="#global-calendar" class="inline-flex items-center gap-xs px-lg py-sm rounded-full text-light-text-muted dark:text-dark-board-muted hover:text-light-on-surface dark:hover:text-dark-on-board-card transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Global Calendar</span>
+        </a>
+        <a href="#switch-layer" class="inline-flex items-center gap-xs px-lg py-sm rounded-full text-light-text-muted dark:text-dark-board-muted hover:text-light-on-surface dark:hover:text-dark-on-board-card transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Switch Layer</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Active Trello-Style Pop-Up Detail Modal Overlay -->
+    <div id="task-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-task-title" class="absolute inset-0 z-40 flex items-center justify-center p-2xl bg-light-on-canvas/35 dark:bg-dark-canvas/70">
+      <div class="w-full max-w-[920px] bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border rounded-xl shadow-2xl overflow-hidden">
+
+        <!-- Modal Header -->
+        <div class="px-2xl py-xl bg-light-board-surface dark:bg-dark-surface-subtle border-b border-light-board-border dark:border-dark-border flex items-start justify-between gap-lg">
+          <div class="space-y-sm">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-full bg-light-status-progress dark:bg-dark-status-progress text-light-on-status-progress dark:text-dark-on-status-progress shrink-0 whitespace-nowrap">External</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted">Jan &amp; Clift</span>
+              <span class="text-light-text-muted dark:text-dark-text-muted">·</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-sm bg-light-status-revision dark:bg-dark-status-revision text-light-on-status-revision dark:text-dark-on-status-revision shrink-0 whitespace-nowrap">Priority: TOP</span>
+              <span id="modal-header-status" data-design-text-token="label-sm" class="font-label text-label-sm px-md py-0.5 rounded-full bg-light-status-revision dark:bg-dark-status-revision text-light-on-status-revision dark:text-dark-on-status-revision shrink-0 whitespace-nowrap">Status: Revision</span>
+            </div>
+            <h2 id="modal-task-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Reels #3 - Detail Case Goods</h2>
+          </div>
+
+          <button id="close-modal-btn" type="button" aria-label="Close task detail modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border text-light-text-muted dark:text-dark-text-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Modal Two-Column Interior -->
+        <div class="p-2xl grid grid-cols-1 md:grid-cols-12 gap-2xl">
+
+          <!-- Left Column: Status Selector, Planner Link, Brief, Deliverable & Attachments -->
+          <div class="md:col-span-6 space-y-xl">
+
+            <!-- Status Selector Pills -->
+            <div class="space-y-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted block">Task Status</span>
+              <div class="flex flex-wrap items-center gap-sm">
+                <button type="button" data-modal-status="Not Started" class="modal-status-btn inline-flex items-center px-md py-xs rounded-full bg-light-status-neutral dark:bg-dark-status-neutral text-light-on-status-neutral dark:text-dark-on-status-neutral border border-light-board-border dark:border-dark-border shrink-0 whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Not Started</span>
+                </button>
+                <button type="button" data-modal-status="Done" class="modal-status-btn inline-flex items-center px-md py-xs rounded-full bg-light-status-review dark:bg-dark-status-review text-light-on-status-review dark:text-dark-on-status-review border border-light-board-border dark:border-dark-border shrink-0 whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Done</span>
+                </button>
+                <button type="button" data-modal-status="Revision" class="modal-status-btn inline-flex items-center px-md py-xs rounded-full bg-light-status-revision dark:bg-dark-status-revision text-light-on-status-revision dark:text-dark-on-status-revision ring-2 ring-calm-indigo shrink-0 whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Revision</span>
+                </button>
+                <button type="button" data-modal-status="Finished" class="modal-status-btn inline-flex items-center px-md py-xs rounded-full bg-light-status-complete dark:bg-dark-status-complete text-light-on-status-complete dark:text-dark-on-status-complete border border-light-board-border dark:border-dark-border shrink-0 whitespace-nowrap">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Finished</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Open in Task Planner (EP) -->
+            <div>
+              <a href="#planner-ep" class="inline-flex items-center gap-sm px-lg py-sm rounded-md bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft border border-light-board-border dark:border-dark-border hover:opacity-90 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Open in Task Planner (EP)</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+
+            <!-- Brief Summary -->
+            <div class="space-y-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted block">Brief Summary</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface bg-light-board-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border rounded-md p-lg">
+                Close-up detail reel highlighting walnut case goods joinery, soft natural window lighting, and brushed brass hardware captions for Jan &amp; Clift&#39;s Q4 collection.
+              </p>
+            </div>
+
+            <!-- Result / Deliverable Link & Attachments -->
+            <div class="space-y-md">
+              <div class="space-y-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted block">Result / Deliverable Link</span>
+                <a href="#deliverable-v2" class="flex items-center justify-between gap-sm px-lg py-md rounded-md bg-light-board-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border text-light-primary dark:text-dark-on-primary-soft hover:underline">
+                  <span class="inline-flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">movie</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Reels_03_v2.mp4</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+
+              <div class="space-y-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted block">Attachments</span>
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-light-board-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-[15px] text-light-text-muted dark:text-dark-text-muted" aria-hidden="true">folder_zip</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Raw_Footages_Dec08.zip</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-light-board-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-[15px] text-light-text-muted dark:text-dark-text-muted" aria-hidden="true">description</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Brand_Caption_Guide.pdf</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Comments & Revision History Thread -->
+          <div class="md:col-span-6 flex flex-col justify-between bg-light-board-surface dark:bg-dark-surface-subtle border border-light-board-border dark:border-dark-border rounded-lg p-xl space-y-lg">
+            <div class="space-y-lg">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Comments &amp; Revision History</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">2 notes</span>
+              </div>
+
+              <!-- Thread List -->
+              <div id="comment-thread" class="space-y-md">
+                <!-- Marketing Revision Note -->
+                <div class="bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border rounded-md p-lg space-y-xs">
+                  <div class="flex items-center justify-between gap-sm">
+                    <div class="inline-flex items-center gap-sm">
+                      <span class="w-6 h-6 rounded-full bg-light-status-revision dark:bg-dark-status-revision text-light-on-status-revision dark:text-dark-on-status-revision inline-flex items-center justify-center shrink-0">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">NE</span>
+                      </span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Nadia E. · Marketing</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">Dec 10 · 14:20</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                    Please brighten the walnut joinery close-up at 00:08 and add the brushed brass caption overlay before final export.
+                  </p>
+                </div>
+
+                <!-- Video Editor Reply -->
+                <div class="bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border rounded-md p-lg space-y-xs">
+                  <div class="flex items-center justify-between gap-sm">
+                    <div class="inline-flex items-center gap-sm">
+                      <span class="w-6 h-6 rounded-full bg-light-status-review dark:bg-dark-status-review text-light-on-status-review dark:text-dark-on-status-review inline-flex items-center justify-center shrink-0">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">LV</span>
+                      </span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Livia V. · Video Editor</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">Dec 11 · 09:45</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                    Updated exposure on the 00:08 joinery shot and added the brass caption styling. Uploaded as Reels_03_v2.mp4 for re-check.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Post New Comment Box -->
+            <form id="comment-form" class="space-y-sm pt-sm border-t border-light-board-border dark:border-dark-border">
+              <label for="new-comment-input" class="sr-only">Write a revision note or comment</label>
+              <textarea id="new-comment-input" rows="2" placeholder="Add a revision note or reply inside this task..." class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface placeholder:text-light-text-muted dark:placeholder:text-dark-text-muted font-body text-body-sm p-md focus:outline-none focus:ring-2 focus:ring-calm-indigo"></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calm-indigo">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Post Comment</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('lensagram-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
+      var modal = document.getElementById('task-detail-modal');
+      var closeBtn = document.getElementById('close-modal-btn');
+      var openBtns = document.querySelectorAll('.open-modal-btn, [data-task-row]');
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function () {
+          modal.classList.add('hidden');
+        });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+          }
+        });
+      }
+
+      openBtns.forEach(function (el) {
+        el.addEventListener('click', function () {
+          if (modal) modal.classList.remove('hidden');
+        });
+      });
+
+      var statusBtns = document.querySelectorAll('.modal-status-btn');
+      var headerStatus = document.getElementById('modal-header-status');
+      var row1Status = document.getElementById('row1-status-pill');
+
+      statusBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextStatus = btn.getAttribute('data-modal-status');
+          statusBtns.forEach(function (b) { b.classList.remove('ring-2', 'ring-calm-indigo'); });
+          btn.classList.add('ring-2', 'ring-calm-indigo');
+          if (headerStatus) headerStatus.textContent = 'Status: ' + nextStatus;
+          if (row1Status) row1Status.textContent = nextStatus;
+        });
+      });
+
+      var filterChips = document.querySelectorAll('.filter-chip');
+      var rows = document.querySelectorAll('[data-task-row]');
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.getAttribute('data-filter');
+          rows.forEach(function (row) {
+            var role = row.getAttribute('data-role');
+            var status = row.getAttribute('data-status');
+            var show = filter === 'all' || role === filter || status === filter;
+            row.style.display = show ? '' : 'none';
+          });
+        });
+      });
+
+      var form = document.getElementById('comment-form');
+      var input = document.getElementById('new-comment-input');
+      var thread = document.getElementById('comment-thread');
+      if (form && input && thread) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = input.value.trim();
+          if (!text) return;
+          var item = document.createElement('div');
+          item.className = 'bg-light-surface dark:bg-dark-surface border border-light-board-border dark:border-dark-border rounded-md p-lg space-y-xs';
+          item.innerHTML =
+            '<div class="flex items-center justify-between gap-sm">' +
+              '<div class="inline-flex items-center gap-sm">' +
+                '<span class="w-6 h-6 rounded-full bg-calm-indigo text-on-calm-indigo inline-flex items-center justify-center shrink-0"><span data-design-text-token="label-sm" class="font-label text-label-sm">RP</span></span>' +
+                '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Raka P. &middot; Production Lead</span>' +
+              '</div>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">Just now</span>' +
+            '</div>' +
+            '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></p>';
+          item.querySelector('p').textContent = text;
+          thread.appendChild(item);
+          input.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
